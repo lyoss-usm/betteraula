@@ -23,6 +23,12 @@ Better Aula es una extensión de navegador construida para transformar y moderni
 *   **Gestión de Cursos:** Capacidad para renombrar asignaturas con etiquetas personalizadas y ocultar/mostrar ramos específicos para mantener un panel de control limpio.
 *   **Sistema de Fondos Multimedia:** Soporte para personalizar las tarjetas de los cursos utilizando imágenes locales o gradientes de malla (mesh gradients) animados.
 *   **Página de inicio de sesión personalizada:** La portada de Aula (la que aparece antes de iniciar sesión) usa tu tema y tu modo oscuro. Puedes cambiar la imagen principal por una tuya o por un gradiente, ocultar el recuadro «¿Nuevo aquí?» y los logos institucionales, y activar un diseño compacto. En esa página, el botón **Better Aula** del menú superior abre el panel. La extensión no lee ni modifica los formularios ni los botones de inicio de sesión.
+*   **Modo ayudante (para ayudantes y profesores):** Se activa en el panel y agrega un botón para pegar una lista copiada desde Excel o Sheets, emparejando a cada estudiante por correo o RUT/Número de ID:
+    *   **Pegar notas** en la Vista simple de un ítem (nota y comentario) o en una columna del Informe del calificador con edición activada.
+    *   **Agregar a un grupo desde una lista** en «Agregar/quitar usuarios»: selecciona a esas personas en «Posibles miembros».
+    *   **Seleccionar entregas desde una lista** en la revisión de una tarea, para usar Extender, Mensaje o Descargar.
+
+    Solo llena lo que ya está en pantalla y muestra quiénes no se encontraron: guardar o confirmar siempre lo hace la persona con los botones de Moodle. La lista pegada no se guarda.
 *   **Optimización de Rendimiento:** Utilización de IndexedDB para el almacenamiento en caché de imágenes y recursos multimedia, garantizando una carga instantánea y reduciendo la redundancia de red.
 
 ## Privacidad y Seguridad

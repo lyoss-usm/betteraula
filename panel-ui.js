@@ -323,6 +323,8 @@
     '.ba-check input { width: 15px; height: 15px; accent-color: #3b82f6; cursor: pointer; }',
     '#ba-panel.ba-panel-dark .ba-check { color: #d1d5db; }',
     '#ba-panel.ba-panel-dark .ba-field-label { color: #9ca3af; }',
+    '.ba-help-text { margin-top: 8px; font-size: 12px; line-height: 1.45; color: #6b7280; }',
+    '#ba-panel.ba-panel-dark .ba-help-text { color: #9ca3af; }',
 
     '#ba-auto-time-container {',
     '  margin-top: 10px;',
@@ -595,6 +597,13 @@
     '  <label class="ba-check"><input type="checkbox" id="ba-login-compact"> Diseño compacto</label>',
     '</div>',
 
+    /* Sección: Modo ayudante */
+    '<div class="ba-section" id="ba-helper-section">',
+    '  <div class="ba-section-title">Modo ayudante</div>',
+    '  <label class="ba-check"><input type="checkbox" id="ba-helper-toggle"> Herramientas para ayudantes y profesores</label>',
+    '  <p class="ba-help-text">Agrega un botón para pegar una lista (correos o RUT) en la Vista simple y el Informe del calificador, en Agregar/quitar usuarios de un grupo y en las entregas de una tarea. Solo llena lo que ves: guardar sigue siendo tuyo.</p>',
+    '</div>',
+
     /* Sección: Ramos ocultos */
     '<div class="ba-section">',
     '  <div class="ba-section-title">Ramos ocultos</div>',
@@ -816,13 +825,16 @@
 
       /* Hidratar controles con valores actuales del storage */
       chrome.storage.local.get(
-        ['uiThemeConfig', 'darkModeConfig', 'hiddenCourses', 'savedCustomThemes', 'loginPageConfig'],
+        ['uiThemeConfig', 'darkModeConfig', 'hiddenCourses', 'savedCustomThemes', 'loginPageConfig', 'helperMode'],
         function (prefs) {
           if (BA.ThemeEngine && typeof BA.ThemeEngine.hydrate === 'function') {
             BA.ThemeEngine.hydrate(prefs, _shadow);
           }
           if (BA.LoginTheme && typeof BA.LoginTheme.hydrate === 'function') {
             BA.LoginTheme.hydrate(prefs.loginPageConfig, _shadow);
+          }
+          if (BA.HelperMode && typeof BA.HelperMode.hydrate === 'function') {
+            BA.HelperMode.hydrate(prefs.helperMode, _shadow);
           }
           BA.PanelUI.renderHiddenList(prefs.hiddenCourses || []);
           BA.PanelUI.renderSavedThemes(prefs.savedCustomThemes || []);

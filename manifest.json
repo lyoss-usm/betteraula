@@ -34,7 +34,8 @@
         "image-manager.js",
         "content.js",
         "image-picker.js",
-        "login-theme.js"
+        "login-theme.js",
+        "helper-mode.js"
       ],
       "run_at": "document_idle"
     }
