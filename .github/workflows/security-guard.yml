@@ -56,6 +56,8 @@ jobs:
           repository: ${{ env.HEAD_REPO }}
           ref: ${{ env.HEAD_SHA }}
           path: pr
+          # PRs desde forks: el código solo se lee como datos (ver arriba).
+          allow-unsafe-pr-checkout: true
           persist-credentials: false
 
       - name: Avisar si el PR modifica .github
@@ -103,6 +105,8 @@ jobs:
           repository: ${{ env.HEAD_REPO }}
           ref: ${{ env.HEAD_SHA }}
           path: pr
+          # PRs desde forks: el código solo se lee como datos (ver arriba).
+          allow-unsafe-pr-checkout: true
           persist-credentials: false
 
       - name: web-ext lint
@@ -131,6 +135,8 @@ jobs:
           repository: ${{ env.HEAD_REPO }}
           ref: ${{ env.HEAD_SHA }}
           path: pr
+          # PRs desde forks: el código solo se lee como datos (ver arriba).
+          allow-unsafe-pr-checkout: true
           fetch-depth: 0
           persist-credentials: false
 
